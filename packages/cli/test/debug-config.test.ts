@@ -8,7 +8,10 @@ import { renderHelp } from "./fixture/help"
 
 describe("debug config command", () => {
   test("is included in troubleshooting help", async () => {
-    const [debug, config] = await Promise.all([renderHelp(["debug", "--help"]), renderHelp(["debug", "config", "--help"])])
+    const [debug, config] = await Promise.all([
+      renderHelp(["debug", "--help"]),
+      renderHelp(["debug", "config", "--help"]),
+    ])
 
     expect(debug.exitCode).toBe(0)
     expect(debug.stdout).toContain("config")
@@ -22,7 +25,7 @@ describe("debug config command", () => {
   test("prints config entries from the invoking directory without reordering permissions", async () => {
     const root = await fs.mkdtemp(path.join(os.tmpdir(), "opencode-debug-config-"))
     const project = path.join(import.meta.dir, "..")
-    const registration = path.join(root, "state", "opencode", "service-local.json")
+    const registration = path.join(root, "state", "nexus", "service-local.json")
     const entries = [
       {
         type: "document",

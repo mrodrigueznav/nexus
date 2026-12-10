@@ -16,7 +16,6 @@ import { isolatedEnv } from "./fixture/environment"
 const entry = path.join(import.meta.dir, "../src/index.ts")
 const serviceTest = process.platform === "win32" ? test.skip : test.concurrent
 
-
 serviceTest(
   "racing restarts during concurrent starts leave one new server",
   async () => {
@@ -105,7 +104,7 @@ serviceTest(
         process.platform !== "win32" && Bun.which("lsof") ? `PID ${process.pid} (` : "another process"
       }`,
     )
-    expect(conflict).toContain("opencode service set port <port>")
+    expect(conflict).toContain("nexus service set port <port>")
     expect(await servers(home)).toEqual([])
     expect(await Bun.file(home.registration).exists()).toBe(false)
 
@@ -116,7 +115,6 @@ serviceTest(
   },
   120_000,
 )
-
 
 serviceTest(
   "a server that fails to boot reports the failure without respawning",
@@ -156,7 +154,7 @@ async function serviceHome(options: { readonly failBoot?: boolean } = {}) {
     root,
     port,
     entry: homeEntry,
-    registration: path.join(root, "state", "opencode", "service-local.json"),
+    registration: path.join(root, "state", "nexus", "service-local.json"),
     env: Object.fromEntries(
       Object.entries(isolatedEnv(root, overrides)).filter((entry): entry is [string, string] => entry[1] !== undefined),
     ),

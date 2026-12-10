@@ -6,7 +6,10 @@ import { renderHelp } from "./fixture/help"
 
 describe("debug paths command", () => {
   test("is included in troubleshooting help", async () => {
-    const [debug, paths] = await Promise.all([renderHelp(["debug", "--help"]), renderHelp(["debug", "paths", "--help"])])
+    const [debug, paths] = await Promise.all([
+      renderHelp(["debug", "--help"]),
+      renderHelp(["debug", "paths", "--help"]),
+    ])
 
     expect(debug.exitCode).toBe(0)
     expect(debug.stdout).toContain("paths")
@@ -35,16 +38,16 @@ describe("debug paths command", () => {
       expect({ exitCode: result.exitCode, stderr: result.stderr }).toEqual({ exitCode: 0, stderr: "" })
       expect(paths).toMatchObject({
         home: os.homedir(),
-        data: path.join(root, "data", "opencode"),
-        config: path.join(root, "config", "opencode"),
-        cache: path.join(root, "cache", "opencode"),
-        state: path.join(root, "state", "opencode"),
-        bin: path.join(root, "cache", "opencode", "bin"),
-        log: path.join(root, "data", "opencode", "log"),
-        repos: path.join(root, "data", "opencode", "repos"),
+        data: path.join(root, "data", "nexus"),
+        config: path.join(root, "config", "nexus"),
+        cache: path.join(root, "cache", "nexus"),
+        state: path.join(root, "state", "nexus"),
+        bin: path.join(root, "cache", "nexus", "bin"),
+        log: path.join(root, "data", "nexus", "log"),
+        repos: path.join(root, "data", "nexus", "repos"),
       })
       expect(paths.tmp).toBeTruthy()
-      expect(await Bun.file(path.join(root, "state", "opencode", "service-local.json")).exists()).toBe(false)
+      expect(await Bun.file(path.join(root, "state", "nexus", "service-local.json")).exists()).toBe(false)
     } finally {
       await fs.rm(root, { recursive: true, force: true })
     }

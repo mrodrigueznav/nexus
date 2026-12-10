@@ -10,7 +10,7 @@ import { RemoteTunnel } from "./remote-tunnel"
 
 // The CLI's service configuration file, plus the Service.EnsureOptions binding that
 // points the client package's service operations at this CLI: which
-// registration file (by channel), which version, and how to spawn opencode.
+// registration file (by channel), which version, and how to spawn Nexus.
 
 export const Info = Schema.Struct({
   disabled: Schema.optional(Schema.Boolean),
@@ -39,6 +39,7 @@ export class InvalidError extends Schema.TaggedError<InvalidError>()("ServiceCon
 
 const keys = ["disabled", "remote", "hostname", "port", "password", "cors", "env"] as const
 type Key = (typeof keys)[number]
+const legacyOpenCodePort = 0xc0de
 
 const decodeInfo = Schema.decodeUnknownResult(Schema.fromJsonString(Info))
 // Earlier builds stored remote access as a boolean.
@@ -63,8 +64,9 @@ export function defaultPort(channel = OPENCODE_CHANNEL, platform = process.platf
 }
 
 function channelPort(channel: string) {
-  if (channel === "latest" || channel === "dev" || channel === "beta" || channel === "next") return 0xc0de
-  if (channel === "local") return 0xc0df
+  // Keep Nexus separate from the legacy app, which owns 0xc0de (49374).
+  if (channel === "latest" || channel === "dev" || channel === "beta" || channel === "next") return 0xc0df
+  if (channel === "local") return 0xc0e0
   return 10_000 + (Number.parseInt(Hash.fast(channel).slice(0, 8), 16) % 50_000)
 }
 
@@ -167,7 +169,12 @@ export const read = Effect.fn("cli.service-config.read")(function* () {
   )
   if (text === undefined) return {} satisfies Info
   const info = decodeInfo(text, { errors: "all" })
-  if (Result.isSuccess(info)) return info.success
+  if (Result.isSuccess(info)) {
+    if (info.success.port !== legacyOpenCodePort) return info.success
+    const repaired = { ...info.success, port: defaultPort() }
+    yield* write(repaired)
+    return repaired
+  }
   const legacy = decodeLegacy(text)
   if (Option.isNone(legacy)) {
     return yield* new InvalidError({ path: configFile, issue: info.failure.message })

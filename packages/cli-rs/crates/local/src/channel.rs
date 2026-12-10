@@ -75,10 +75,11 @@ pub fn default_port(channel: &str, windows: bool) -> u16 {
 
 fn channel_port(channel: &str) -> u16 {
     if shared(channel) {
-        return 0xc0de;
+        // Nexus must not claim the legacy app's shared service port.
+        return 0xc0df;
     }
     if channel == "local" {
-        return 0xc0df;
+        return 0xc0e0;
     }
     let prefix = u32::from_str_radix(&lock::hash(channel)[..8], 16).expect("sha1 hex");
     (10_000 + prefix % 50_000) as u16
