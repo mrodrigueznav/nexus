@@ -1,7 +1,9 @@
 name: Release Nexus
 
 on:
-  push:
+  workflow_run:
+    workflows: ["Sync OpenCode release"]
+    types: [completed]
     branches: [dev]
   workflow_dispatch:
     inputs:
@@ -15,13 +17,15 @@ permissions:
 
 jobs:
   prepare:
-    if: github.event_name == 'workflow_dispatch' || github.repository == 'mrodrigueznav/nexus'
+    if: github.repository == 'mrodrigueznav/nexus' && (github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-24.04
     outputs:
       version: ${{ steps.version.outputs.version }}
       publish: ${{ steps.version.outputs.publish }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: dev
       - id: version
         env:
           INPUT_VERSION: ${{ inputs.version }}
@@ -31,9 +35,11 @@ jobs:
           version="${INPUT_VERSION:-$(jq -r .version package.json)}"
           test "$version" != "null"
           echo "version=$version" >> "$GITHUB_OUTPUT"
-          if gh release view "v$version" >/dev/null 2>&1; then
+          if gh release view "v$version" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Nexus v$version is already published"
             echo "publish=false" >> "$GITHUB_OUTPUT"
           else
+            echo "Publishing Nexus v$version"
             echo "publish=true" >> "$GITHUB_OUTPUT"
           fi
 
@@ -80,7 +86,8 @@ jobs:
           path: nexus-${{ matrix.target }}.*
 
   release:
-    needs: build
+    needs: [prepare, build]
+    if: needs.prepare.outputs.publish == 'true'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/download-artifact@v4
@@ -90,7 +97,7 @@ jobs:
           merge-multiple: true
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: v${{ inputs.version }}
-          name: Nexus v${{ inputs.version }}
+          tag_name: v${{ needs.prepare.outputs.version }}
+          name: Nexus v${{ needs.prepare.outputs.version }}
           generate_release_notes: true
           files: release-assets/nexus-*
