@@ -9,8 +9,7 @@ Deploys the opencode.ai/data site from `packages/data` as three Workers with `cf
 | `opencode-data-sync-<stage>` | `sync.config.ts`       | The `opencode-data-sync-<stage>` Workflow and the cron handler that starts it |
 
 `script/build.ts` builds all three into one Build Output tree and `script/deploy.ts` deploys them with
-`cf deploy --prebuilt`, the OG Worker first. The `data` job in `.github/workflows/deploy.yml` runs
-`deploy:dev` or `deploy:production` and passes the Worker secrets from AWS Secrets Manager
+`cf deploy --prebuilt`, the OG Worker first. Run `deploy:dev` or `deploy:production` manually and pass the Worker secrets from AWS Secrets Manager
 (`opencode/<stage>/DATA_DATABASE_HOST`, `DATA_DATABASE_USERNAME`, `DATA_DATABASE_PASSWORD`,
 `R2_SQL_AUTH_TOKEN`, `DATA_HIDDEN_MODELS`) with `--secrets-file`. Each Worker gets only the secrets
 its config declares.

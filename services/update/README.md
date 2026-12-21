@@ -123,10 +123,10 @@ byte size. Desktop records additionally contain `metadata.manifests`, with
 the CDN URLs and SHA-512 checksums computed from the final signed files. Existing `npm`,
 `github`, and `aur` distributions are published independently.
 
-GitHub Actions publishes artifacts through `POST https://opencode.ai/update/api/publish`
+The legacy OpenCode release pipeline published artifacts through `POST https://opencode.ai/update/api/publish`
 using a short-lived OIDC token with audience `https://update.opencode.ai` (an identifier only;
 that hostname is not served). The Worker accepts only tokens signed by
-GitHub for repository ID `975734319`, owner ID `66570915`, `.github/workflows/release.yml`
+GitHub for repository ID `975734319`, owner ID `66570915`, and the former release workflow
 and environment `release`. Pushes to `dev` may publish only to `dev`; only a
 `workflow_dispatch` on `dev` (a versioned release) may publish to `latest`, and `beta`
 publishes only to `beta`.

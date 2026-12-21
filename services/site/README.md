@@ -44,9 +44,8 @@ Never commit a token.
 `bun run build -- --mode dev` builds the site (Nitro's `cloudflare-module` preset) into the Build Output
 Specification tree in `.cloudflare/output`; `bun run deploy:dev` builds and runs
 `cf deploy --prebuilt --mode dev`. `cloudflare.config.ts` defines the Worker (`opencode-site-dev` on
-dev.opencode.ai, `opencode-site-production` on opencode.ai), its bindings and its routes. CI deploys on
-pushes to `dev` and `production` (`.github/workflows/deploy-site.yml`). Production takes no routes until
-`productionOwnsRoot` is switched on.
+dev.opencode.ai, `opencode-site-production` on opencode.ai), its bindings and its routes. Deployments are
+manual and use the commands above. Production takes no routes until `productionOwnsRoot` is switched on.
 
 Each build also carries the hashed scripts and stylesheets of the last 20 builds it replaces (for up to a
 week), downloaded from the live site's `/_build/retained.json`, so pages already open keep loading their

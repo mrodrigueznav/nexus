@@ -36,11 +36,9 @@ The existing buckets are reused. For a fresh environment, create its bucket once
 with `bunx wrangler r2 bucket create opencode-<stage>-files` and add the matching
 environment to `wrangler.jsonc`.
 
-`.github/workflows/deploy-files.yml` deploys development on every push to `dev`
-and production on every push to `v2`, using the existing
-`CLOUDFLARE_API_TOKEN` GitHub secret. The token needs Workers Scripts and Workers
-Routes write permissions, plus zone read access. Creating buckets and uploading
-objects also requires R2 write access.
+Deploy manually with the existing `CLOUDFLARE_API_TOKEN` GitHub secret. The token
+needs Workers Scripts and Workers Routes write permissions, plus zone read access.
+Creating buckets and uploading objects also requires R2 write access.
 
 ## Uploading
 
@@ -68,9 +66,9 @@ files to be consumed from other origins.
 
 ## Release Binaries
 
-The `release` workflow (`.github/workflows/release.yml`) uploads release files.
-Its `publish-cli` and `publish-desktop` jobs run in the `release` environment,
-check out only `.github/release/`, and never execute repository code:
+Release files were uploaded by the former `publish-cli` and `publish-desktop`
+jobs in the `release` environment. They checked out only `.github/release/` and
+never executed repository code:
 `publish-cli.sh` and `publish-desktop.sh` upload verified, signed build artifacts
 to the production bucket for every release channel:
 
