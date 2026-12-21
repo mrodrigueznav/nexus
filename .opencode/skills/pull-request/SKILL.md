@@ -1,11 +1,11 @@
 ---
 name: pull-request
-description: Use when preparing, opening, or editing a GitHub pull request in this repository (before running gh pr create or gh pr edit). Enforces PR title format, linked-issue rules, the PR template sections checked by .github/workflows/triage-pr-standards.yml, PR sizing, and pre-push checks including bun run lint:changed.
+description: Use when preparing, opening, or editing a GitHub pull request in this repository (before running gh pr create or gh pr edit). Enforces PR title format, linked-issue rules, the PR template sections, PR sizing, and pre-push checks including bun run lint:changed.
 ---
 
 # Opening and Updating Pull Requests
 
-Run this checklist before `gh pr create` (or when fixing a flagged PR with `gh pr edit`). The automated checks live in `.github/workflows/triage-pr-standards.yml` and `.github/workflows/check.yml`.
+Run this checklist before `gh pr create` (or when fixing a flagged PR with `gh pr edit`). The automated checks live in `.github/workflows/check.yml`.
 
 ## 1. Branch and Base
 

@@ -61,19 +61,11 @@ jobs:
           OPENCODE_VERSION: ${{ needs.prepare.outputs.version }}
           OPENCODE_CHANNEL: latest
       - name: Package Unix artifact
-        if: runner.os != 'Windows'
         run: |
           mkdir -p artifact
           cp "packages/cli/dist/cli-${{ matrix.target }}/bin/opencode" artifact/nexus
           chmod +x artifact/nexus
           tar -czf "nexus-${{ matrix.target }}.tar.gz" -C artifact nexus
-      - name: Package Windows artifact
-        if: runner.os == 'Windows'
-        shell: bash
-        run: |
-          mkdir -p artifact
-          cp "packages/cli/dist/cli-${{ matrix.target }}/bin/opencode.exe" artifact/nexus.exe
-          7z a "nexus-${{ matrix.target }}.zip" ./artifact/nexus.exe
       - uses: actions/upload-artifact@v4
         with:
           name: nexus-${{ matrix.target }}

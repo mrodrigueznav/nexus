@@ -1,0 +1,40 @@
+name: Release Nexus Windows (disabled)
+
+# Move this file to .github/workflows/ when Windows support is ready.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Semver release version"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+      - run: bun install --frozen-lockfile
+      - run: bun run --cwd packages/cli build --skip-web-ui
+        env:
+          OPENCODE_TARGET: windows-x64
+          OPENCODE_VERSION: ${{ inputs.version }}
+          OPENCODE_CHANNEL: latest
+      - name: Package Windows artifact
+        shell: bash
+        run: |
+          mkdir -p artifact
+          cp packages/cli/dist/cli-windows-x64/bin/opencode.exe artifact/nexus.exe
+          7z a "nexus-windows-x64.zip" ./artifact/nexus.exe
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ inputs.version }}
+          name: Nexus v${{ inputs.version }}
+          generate_release_notes: true
+          files: nexus-windows-x64.zip

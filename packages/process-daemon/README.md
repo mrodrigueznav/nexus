@@ -290,7 +290,7 @@ MIRIFLAGS=-Zmiri-tree-borrows cargo +nightly-2026-09-02 miri test --locked --man
 ### Windows CI
 
 The Windows jobs in the monorepo's
-`.github/workflows/check-process-daemon.yml` build for Windows x64 and ARM64 and execute
+The former CI workflow built this for Windows x64 and ARM64 and executed
 tests natively on `windows-2025` and `windows-11-arm`, respectively. The ARM64
 job uses x64-hosted compilers targeting ARM64 because native ARM64 Zig 0.16
 crashes while building Ghostty; the tests themselves remain native ARM64.
@@ -357,7 +357,7 @@ gh run view RUN_ID --repo anomalyco/opencode --log-failed
 ## Releases
 
 Releases are built by
-[`.github/workflows/release-process-daemon.yml`](../../.github/workflows/release-process-daemon.yml)
+the former process-daemon release workflow
 in anomalyco/opencode. To release version `X.Y.Z`:
 
 1. Bump `version` in `Cargo.toml` (and `Cargo.lock`), and `version` plus every

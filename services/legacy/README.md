@@ -13,8 +13,8 @@ One Worker that answers by hostname:
   OIDC token for a GitHub App installation token for the V1 GitHub Action
   (`POST /exchange_github_app_token`, `src/api.ts`). The dev endpoint returns 503.
 
-`cloudflare.config.ts` defines the Worker. `deploy:dev` and `deploy:production` deploy it with `cf`
-from `.github/workflows/deploy.yml`. The production deploy reads the `GITHUB_APP_ID` and `GITHUB_APP_PRIVATE_KEY` Worker
+`cloudflare.config.ts` defines the Worker. Run `deploy:dev` or `deploy:production` manually with `cf`.
+The production deploy reads the `GITHUB_APP_ID` and `GITHUB_APP_PRIVATE_KEY` Worker
 secrets from AWS Secrets Manager (`opencode/production/GITHUB_APP_*`) and uploads them with
 `--secrets-file`.
 

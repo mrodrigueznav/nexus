@@ -14,7 +14,7 @@ say "native"; crates, this directory, and `OPENCODE_RS_*` variables say "rs".
 
 ## Checks
 
-CI (`.github/workflows/check-cli-rs.yml`) runs:
+Run these checks locally when changing this package:
 
 - `bun run cargo fmt --check`
 - `bun run cargo clippy --locked --workspace --all-targets -- -D warnings`
