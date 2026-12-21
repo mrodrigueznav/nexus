@@ -46,6 +46,11 @@ jobs:
               git checkout --ours -- "$conflict_file" || git rm -- "$conflict_file"
             done <<< "$conflicts"
           fi
+          git checkout HEAD -- \
+            .github/workflows/check.yml \
+            .github/workflows/check-test.yml \
+            .github/workflows/release-nexus.yml \
+            .github/workflows/sync-opencode.yml
           for workflow in .github/workflows/*; do
             case "$workflow" in
               .github/workflows/check.yml|\
