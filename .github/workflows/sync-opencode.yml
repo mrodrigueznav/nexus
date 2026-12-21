@@ -40,12 +40,21 @@ jobs:
           fi
           # Import non-conflicting upstream changes. Nexus owns conflicting files and keeps its
           # branding, platform scope, and workflow policy instead of failing the hourly sync.
-          if ! git merge --no-edit -X ours "refs/upstream/tags/$latest"; then
+          if ! git merge --no-commit --no-ff -X ours "refs/upstream/tags/$latest"; then
             conflicts="$(git diff --name-only --diff-filter=U)"
             while IFS= read -r conflict_file; do
               git checkout --ours -- "$conflict_file" || git rm -- "$conflict_file"
             done <<< "$conflicts"
-            git add -A
-            git commit --no-edit
           fi
+          for workflow in .github/workflows/*; do
+            case "$workflow" in
+              .github/workflows/check.yml|\
+              .github/workflows/check-test.yml|\
+              .github/workflows/release-nexus.yml|\
+              .github/workflows/sync-opencode.yml) ;;
+              *) rm -f "$workflow" ;;
+            esac
+          done
+          git add -A
+          git commit --no-edit
           git push origin HEAD:dev
