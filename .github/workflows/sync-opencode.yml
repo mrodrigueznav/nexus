@@ -38,5 +38,13 @@ jobs:
             echo "Already contains OpenCode $latest"
             exit 0
           fi
-          git merge --no-edit "refs/upstream/tags/$latest"
+          # Import non-conflicting upstream changes. Nexus owns conflicting files and keeps its
+          # branding, platform scope, and workflow policy instead of failing the hourly sync.
+          if ! git merge --no-edit -X ours "refs/upstream/tags/$latest"; then
+            while IFS= read -r path; do
+              git checkout --ours -- "$path"
+            done < <(git diff --name-only --diff-filter=U)
+            git add -A
+            git commit --no-edit
+          fi
           git push origin HEAD:dev
