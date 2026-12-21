@@ -60,7 +60,7 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version-file: package.json
-      - run: bun install --frozen-lockfile
+      - run: bun install --no-save
       - run: bun run --cwd packages/cli build --skip-web-ui
         env:
           OPENCODE_TARGET: ${{ matrix.target }}
